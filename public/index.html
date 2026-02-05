@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MongoDB Mini Demo</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+
+<div class="container">
+  <h1>MongoDB Mini Demo</h1>
+
+  <!-- ================= FLEXIBLE SEARCH ================= -->
+  <section class="card">
+    <h2>Search Packages (NoSQL Flexible Search)</h2>
+
+    <input id="searchDestination" placeholder="Destination (e.g. Byblos)" />
+    <input id="searchLanguage" placeholder="Guide language (optional)" />
+    <input id="searchStars" type="number" placeholder="Hotel stars (optional)" />
+    <input id="searchTag" placeholder="Tag (e.g. nosql)" />
+
+    <label style="display:flex; gap:8px; align-items:center; margin-top:8px;">
+      <input type="checkbox" id="searchSeasonal" />
+      Seasonal Offer only 🌟
+    </label>
+
+    <div class="row">
+      <button id="searchBtn" class="primary">Search</button>
+      <button id="clearSearchBtn" class="secondary">Clear</button>
+    </div>
+  </section>
+
+  <!-- ================= PACKAGES ================= -->
+  <section class="card">
+    <div class="cardHead">
+      <h2>Packages</h2>
+      <button id="loadPackages">Reload</button>
+    </div>
+    <div id="packagesList" class="list"></div>
+  </section>
+
+  <!-- ================= CREATE / EDIT PACKAGE ================= -->
+  <section class="card">
+    <h2>Create / Edit Package</h2>
+
+    <form id="packageForm">
+      <input type="hidden" id="pkgId" />
+
+      <input id="title" placeholder="Title" required />
+      <input id="destination" placeholder="Destination" required />
+      <input id="price" type="number" placeholder="Price" min="0" required />
+      <input id="days" type="number" placeholder="Days" min="1" required />
+      <input id="description" placeholder="Description" required />
+
+      <!-- Schema evolution fields -->
+      <input id="hotelStars" type="number" placeholder="Hotel stars (optional)" />
+      <input id="guideLanguage" placeholder="Guide language (optional)" />
+
+      <label style="display:flex; gap:8px; align-items:center; margin-top:8px;">
+        <input type="checkbox" id="seasonalOfferCheckbox" />
+        Seasonal Offer 🌟
+      </label>
+
+      <div class="row">
+        <button type="submit" id="submitBtn">Create</button>
+        <button type="button" id="cancelBtn" class="secondary hidden">Cancel</button>
+      </div>
+    </form>
+  </section>
+
+  <!-- ================= BOOKINGS ================= -->
+  <section class="card">
+    <div class="cardHead">
+      <h2>Bookings</h2>
+      <div class="headRight">
+        <select id="bookingFilter">
+          <option value="all">All</option>
+          <option value="pending">Pending</option>
+          <option value="approved">Approved</option>
+          <option value="rejected">Rejected</option>
+        </select>
+        <button id="loadBookings">Reload</button>
+      </div>
+    </div>
+    <div id="bookingsList" class="list"></div>
+  </section>
+
+  <!-- ================= CREATE BOOKING ================= -->
+  <section class="card">
+    <h2>Create Booking</h2>
+
+    <form id="bookingForm">
+      <select id="bookingUser" required></select>
+      <select id="bookingPackage" required></select>
+      <input id="travelDate" type="date" required />
+      <input id="peopleCount" type="number" min="1" value="1" required />
+      <button class="primary">Create Booking</button>
+    </form>
+  </section>
+
+  <!-- ================= AGGREGATION ================= -->
+  <section class="card">
+    <h2>Booking Statistics (Aggregation)</h2>
+    <div id="bookingStats"></div>
+  </section>
+</div>
+
+<div id="toastContainer" class="toast-container"></div>
+
+<script src="./app.js"></script>
+</body>
+</html>
